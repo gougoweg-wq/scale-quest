@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Весы · Balance Quest</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#task{position:absolute;left:14px;top:12px;background:#0b111ccc;border-radius:12px;padding:10px 16px;border-left:6px solid #ffc531;max-width:46vw;font-size:19px;font-weight:700}
+#task small{display:block;color:#ffc531;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+#score{position:absolute;left:14px;bottom:14px;background:#0b111ccc;border-radius:10px;padding:8px 14px;font-weight:800}
+#ctrl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+#ctrl .msg{background:#0b111ce6;border-radius:12px;padding:10px 18px;font-weight:900;font-size:24px;width:100%;text-align:center;color:#c9ffcf}
+.step{display:flex;align-items:center;gap:8px;background:#0b111ce6;border-radius:14px;padding:8px 12px}
+.step b{font-size:20px}
+.step .val{min-width:70px;text-align:center;font:900 40px system-ui,sans-serif;color:#ffe36b}
+.step button{width:56px;height:56px;font:900 30px system-ui,sans-serif;border-radius:12px;border:0;cursor:pointer;background:#ffc531;color:#1b1406}
+</style>
+</head>
+<body>
+<div id="hud" hidden>
+  <div id="task"></div>
+  <div id="score"></div>
+  <div id="ctrl"></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
