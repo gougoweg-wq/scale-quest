@@ -11,7 +11,7 @@ let fails = 0, n = 0;
 for (const t of ['add','sub','mul','div','mix','frac','pct','eq']) for (const d of ['easy','medium','hard']) {
   let ex;
   for (let i = 0; i < 500; i++) {
-    const rd = makeRound(t, d); n++; ex = rd;
+    const rd = makeRound(t, d, Math.random, i % 3); n++; ex = rd;
     if (rd.mode === 'sum') {
       const L = side(rd.left, 0);
       const sol = rd.shelf.filter(s => s.sol).reduce((s, w) => s + P(w.label), 0);

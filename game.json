@@ -1,0 +1,9 @@
+{
+  "id": "scale-quest",
+  "title_ru": "Весы",
+  "title_en": "Balance Quest",
+  "topics": ["add", "sub", "mul", "div", "mix", "frac", "pct", "eq"],
+  "difficulties": ["easy", "medium", "hard"],
+  "thumbnail": "thumb.webp",
+  "entry": "index.html"
+}

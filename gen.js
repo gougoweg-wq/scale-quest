@@ -33,9 +33,9 @@ function shelfFor(T, k, nDistract, maxV, r) {
   return shuffle(shelf, r);
 }
 
-function sumRound(topic, diff, r) {
+function sumRound(topic, diff, r, stage = 1) {
   const k = by(diff, [2, 3, R(3, 4, r)]);
-  const nd = by(diff, [3, 4, 5]);
+  const nd = Math.max(2, by(diff, [3, 4, 5]) + stage - 1); // разгон: меньше лишних гирь в начале раунда
   let T, left;
   switch (topic) {
     case 'add': {
@@ -91,13 +91,16 @@ function fracWeightsRound(r) {
   return { topic: 'frac', diff: 'hard', mode: 'sum', left: [{ type: 'block', v: T.n / T.d, label: frLabel(T) }], right: [], shelf: shuffle(shelf, r), target: T.n / T.d };
 }
 
-function divRound(diff, r) {
-  const k = R(...by(diff, [[2, 3], [2, 6], [3, 9]]), r), q = R(...by(diff, [[2, 5], [3, 9], [6, 15]]), r);
+function divRound(diff, r, stage = 1) {
+  const kr = by(diff, [[2, 3], [2, 6], [3, 9]]), qr = by(diff, [[2, 5], [3, 9], [6, 15]]);
+  const half = ([a, b]) => stage === 0 ? [a, Math.max(a, Math.ceil((a + b) / 2))] : [a, b];
+  const k = R(...half(kr), r), q = R(...half(qr), r);
   const T = k * q;
   return { topic: 'div', diff, mode: 'unknown', unknown: 'crate', left: [{ type: 'block', v: T, label: String(T) }], right: Array.from({ length: k }, () => ({ type: 'ucrate', label: '?' })), L: { c: T, x: 0 }, Rt: { c: 0, x: k }, answer: q, max: by(diff, [10, 20, 30]) };
 }
-function eqRound(diff, r) {
-  const x = R(...by(diff, [[1, 9], [2, 12], [2, 15]]), r);
+function eqRound(diff, r, stage = 1) {
+  const xr = by(diff, [[1, 9], [2, 12], [2, 15]]);
+  const x = R(xr[0], stage === 0 ? Math.ceil((xr[0] + xr[1]) / 2) : xr[1], r);
   let a, b, d = 0, c;
   if (diff === 'easy') { a = 1; b = R(1, 9, r); }
   else if (diff === 'medium') { a = R(2, 4, r); b = r() < 0.5 ? 0 : R(1, 12, r); }
@@ -108,11 +111,12 @@ function eqRound(diff, r) {
   return { topic: 'eq', diff, mode: 'unknown', unknown: 'x', left, right, L: { c: b, x: a }, Rt: { c, x: d }, answer: x, max: by(diff, [12, 20, 25]) };
 }
 
-export function makeRound(topic, diff, r = Math.random) {
+// stage: 0 — разминка, 1 — обычно, 2 — финал раунда (больше отвлекающих гирь)
+export function makeRound(topic, diff, r = Math.random, stage = 1) {
   if (topic === 'mix') topic = pick(['add', 'sub', 'mul', 'div', 'eq'], r);
-  if (topic === 'div') return divRound(diff, r);
-  if (topic === 'eq') return eqRound(diff, r);
-  return sumRound(topic, diff, r);
+  if (topic === 'div') return divRound(diff, r, stage);
+  if (topic === 'eq') return eqRound(diff, r, stage);
+  return sumRound(topic, diff, r, stage);
 }
 
 // Вес чаш: sel — индексы выбранных гирь с полки, x — выбранное значение неизвестного
